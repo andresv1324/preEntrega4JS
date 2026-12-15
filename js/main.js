@@ -22,13 +22,20 @@ function cargaDeNotas(cargas){
     let nota = 0
     let sumaNotas = 0
 
-    while(cargas !=0 ){
-        nota = Number(prompt("Ingrese la "+contador+"º del Alumno"))
-        console.log("Se cargo la nota "+nota)
-        sumaNotas = nota + sumaNotas
-        contador ++
-        cargas --
+    while(cargas != 0){
+
+        nota = Number(prompt("Ingrese la "+contador+"º nota del Alumno"))
+
+        if(Number.isNaN(nota)){
+            alert("Debe ingresar un valor numerico")
+        }else{
+            console.log("Se cargo la nota "+nota)
+            sumaNotas = nota + sumaNotas
+            contador ++
+            cargas --
+        }
     }
+
     console.log("En la sumatoria queda "+sumaNotas)
     return sumaNotas
 }
