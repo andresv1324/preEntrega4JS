@@ -6,6 +6,8 @@ let carga = true
 
 
 const materia = "INGLES"
+const notaMinima = 0
+const notaMaxima = 10
 
 /* Solicitud De Nombre*/
 function solicitudDatos(mensajeNombre, mensajeApellido){
@@ -26,8 +28,8 @@ function cargaDeNotas(cargas){
 
         nota = Number(prompt("Ingrese la "+contador+"º nota del Alumno"))
 
-        if(Number.isNaN(nota)){
-            alert("Debe ingresar un valor numerico")
+        if(Number.isNaN(nota) || nota < notaMinima || nota > notaMaxima){
+            alert("Debe ingresar una nota entre "+notaMinima+" y "+notaMaxima)
         }else{
             console.log("Se cargo la nota "+nota)
             sumaNotas = nota + sumaNotas
