@@ -1,10 +1,5 @@
 /* Declaracion De variables Iniciales*/
-let cantidadNotas
-
-let respuestaUsuario
-let continuarRespuesta = true
 let carga = true
-
 
 const materia = "INGLES"
 const notaMinima = 0
@@ -43,43 +38,22 @@ function cargaDeNotas(cargas){
     return sumaNotas
 }
 
+// Calcula El Promedio De Las Notas
 const calcularPromedio = (nota,cantNotas) => nota/cantNotas;
 
-do{
-    let nombre = solicitudDatos(
-        "Ingresar nombre del Alumno",
-        "Ingresar apellido del Alumno"
-    )
-    console.log("Se ingreso al alumno"+nombre)
+// Consulta Si Se Desea Continuar Con La Carga
+function consultarContinuacion(){
+    let respuestaUsuario
+    let continuarRespuesta = true
+    let continuarCarga = true
 
-    /* Informe De Accion*/
-    alert("Realizaremos La carga de notas de " + materia + " Para el Alumno\n\n " + nombre)
-
-    let controlCantNotas = false
-    do{
-        cantidadNotas = Number(prompt("Ingrese la cantidad de notas que desea cargar del alumno"))
-        if(Number.isInteger(cantidadNotas) && cantidadNotas>0){
-            alert("En la siguiente parte comenzaremos la carga")
-            controlCantNotas =true
-        }else{
-            alert("INCRESO UN VALOR NO VALIDO")
-        }
-    }while(controlCantNotas==false)
-
-    let notaSinCalculo = cargaDeNotas(cantidadNotas)
-
-    const promedio = calcularPromedio(notaSinCalculo, cantidadNotas);
-
-    alert("El promedio del alumno: "+nombre+" es: "+promedio.toFixed(2))
-
-    continuarRespuesta = true
     while(continuarRespuesta == true){
         respuestaUsuario = prompt("Desea continuar con la Carga\nEscribe SI/NO para seguir")
 
         if(respuestaUsuario == null){
             alert("Se cancelo la carga")
             continuarRespuesta = false
-            carga = false
+            continuarCarga = false
         }else{
             respuestaUsuario = respuestaUsuario.toLowerCase()
 
@@ -89,11 +63,48 @@ do{
             }else if (respuestaUsuario == "no"){
                 alert("Terminamos con la carga de notas")
                 continuarRespuesta = false
-                carga = false
+                continuarCarga = false
             }else{
                 alert("Opcion Invalida")
                 continuarRespuesta = true
             }
         }
     }
-}while(carga==true)
+
+    return continuarCarga
+}
+
+/* Programa Principal */
+do{
+    let nombre = solicitudDatos(
+        "Ingresar nombre del Alumno",
+        "Ingresar apellido del Alumno"
+    )
+    console.log("Se ingreso al alumno "+nombre)
+
+    /* Informe De Accion*/
+    alert("Realizaremos La carga de notas de " + materia + " Para el Alumno\n\n " + nombre)
+
+    let controlCantNotas = false
+    let cantidadNotas
+
+    do{
+        cantidadNotas = Number(prompt("Ingrese la cantidad de notas que desea cargar del alumno"))
+
+        if(Number.isInteger(cantidadNotas) && cantidadNotas>0){
+            alert("En la siguiente parte comenzaremos la carga")
+            controlCantNotas = true
+        }else{
+            alert("INGRESO UN VALOR NO VALIDO")
+        }
+    }while(controlCantNotas == false)
+
+    let notaSinCalculo = cargaDeNotas(cantidadNotas)
+
+    const promedio = calcularPromedio(notaSinCalculo, cantidadNotas)
+
+    alert("El promedio del alumno: "+nombre+" es: "+promedio.toFixed(2))
+
+    carga = consultarContinuacion()
+
+}while(carga == true)
