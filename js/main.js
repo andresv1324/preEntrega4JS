@@ -1,7 +1,8 @@
 /* Declaracion De variables Iniciales*/
 let cantidadNotas
 
-let respuesta
+let respuestaUsuario
+let continuarRespuesta = true
 let carga = true
 
 
@@ -71,24 +72,28 @@ do{
 
     alert("El promedio del alumno: "+nombre+" es: "+promedio.toFixed(2))
 
-    respuesta = true
-    while(respuesta == true){
-        respuesta = prompt("Desea contionuar con la Carga\nEscribe SI/NO para seguir")
-        respuesta = respuesta.toLowerCase()
+    continuarRespuesta = true
+    while(continuarRespuesta == true){
+        respuestaUsuario = prompt("Desea continuar con la Carga\nEscribe SI/NO para seguir")
 
-        if (respuesta == "si"){
-            /* Condicion Para Continuar*/
-            alert("Coninuamos con la siguiente nota")
-            respuesta = false
-        }else if (respuesta == "no"){
-            /* Condicion De Saida*/
-            alert("Terminamos con la carga de notas")
-            respuesta = false
+        if(respuestaUsuario == null){
+            alert("Se cancelo la carga")
+            continuarRespuesta = false
             carga = false
         }else{
-            /* Condicion De Error*/
-            alert("Opcion Invalida")
-            respuesta = true
+            respuestaUsuario = respuestaUsuario.toLowerCase()
+
+            if (respuestaUsuario == "si"){
+                alert("Continuamos con el siguiente alumno")
+                continuarRespuesta = false
+            }else if (respuestaUsuario == "no"){
+                alert("Terminamos con la carga de notas")
+                continuarRespuesta = false
+                carga = false
+            }else{
+                alert("Opcion Invalida")
+                continuarRespuesta = true
+            }
         }
     }
 }while(carga==true)
