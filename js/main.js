@@ -19,18 +19,26 @@ function cargaDeNotas(cargas){
     let contador = 1
     let nota = 0
     let sumaNotas = 0
+    let respuestaNota
 
     for(let i = 0; i < cargas; i++){
 
-        nota = Number(prompt("Ingrese la "+contador+"º nota del Alumno"))
+        respuestaNota = prompt("Ingrese la "+contador+"º nota del Alumno")
 
-        if(Number.isNaN(nota) || nota < notaMinima || nota > notaMaxima){
-            alert("Debe ingresar una nota entre "+notaMinima+" y "+notaMaxima)
+        if(respuestaNota == null){
+            alert("Se cancelo la carga de notas")
             i--
         }else{
-            console.log("Se cargo la nota "+nota)
-            sumaNotas = nota + sumaNotas
-            contador ++
+            nota = Number(respuestaNota)
+
+            if(Number.isNaN(nota) || nota < notaMinima || nota > notaMaxima){
+                alert("Debe ingresar una nota entre "+notaMinima+" y "+notaMaxima)
+                i--
+            }else{
+                console.log("Se cargo la nota "+nota)
+                sumaNotas = nota + sumaNotas
+                contador ++
+            }
         }
     }
 
