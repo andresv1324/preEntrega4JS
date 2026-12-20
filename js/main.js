@@ -5,6 +5,27 @@ const materia = "INGLES"
 const notaMinima = 0
 const notaMaxima = 10
 
+let alumnos =[]
+
+function registrarAlumno(){
+
+    let nombre = prompt("Ingrese el nombre del alumno")
+    let apellido = prompt("Ingrese el apellido del alumno")
+
+    let id = alumnos.length + 1
+
+    let alumno = [
+        nombre,
+        apellido,
+        id,
+        false,//Ahora no es relevante (Lo dejo a futuro para validacion) 
+        0,//guardar cantidad de notas
+        [],
+        0// guardar promedio
+    ]
+    alumnos.push(alumno)
+}
+
 /* Solicitud De Nombre*/
 function solicitudDatos(mensajeNombre, mensajeApellido){
     const nombreAlumno = prompt(mensajeNombre)
