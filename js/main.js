@@ -1,3 +1,4 @@
+
 /* Declaracion De variables Iniciales*/
 let carga = true
 
@@ -24,15 +25,15 @@ function registrarAlumno(){
         [],
         0// guardar promedio
     ]
+
     alumnos.push(alumno)
 }
 
 
 // Realiza La carga De Notas Por Cantidad Entregada
-function cargaDeNotas(cargas){
+function cargaDeNotas(alumno, cargas){
     let contador = 1
-    let nota = 0
-    let sumaNotas = 0
+    let nota
     let respuestaNota
 
     for(let i = 0; i < cargas; i++){
@@ -45,23 +46,34 @@ function cargaDeNotas(cargas){
         }else{
             nota = Number(respuestaNota)
 
-            if(Number.isNaN(nota) || nota < notaMinima || nota > notaMaxima){
+            if(respuestaNota.trim() == "" || Number.isNaN(nota) || nota < notaMinima || nota > notaMaxima){
                 alert("Debe ingresar una nota entre "+notaMinima+" y "+notaMaxima)
                 i--
             }else{
                 console.log("Se cargo la nota "+nota)
-                sumaNotas = nota + sumaNotas
-                contador ++
+                alumno[5].push(nota)
+                contador++
             }
         }
     }
 
-    console.log("En la sumatoria queda "+sumaNotas)
-    return sumaNotas
+    alumno[4] = alumno[5].length
 }
 
+
 // Calcula El Promedio De Las Notas
-const calcularPromedio = (nota,cantNotas) => nota/cantNotas;
+const calcularPromedio = (alumno) => {
+    let sumaNotas = 0
+
+    for(let i = 0; i < alumno[5].length; i++){
+        sumaNotas += alumno[5][i]
+    }
+
+    alumno[6] = sumaNotas / alumno[4]
+
+    return alumno[6]
+}
+
 
 // Consulta Si Se Desea Continuar Con La Carga
 function consultarContinuacion(){
@@ -96,6 +108,7 @@ function consultarContinuacion(){
     return continuarCarga
 }
 
+
 /* Programa Principal */
 do{
     registrarAlumno()
@@ -115,7 +128,7 @@ do{
     do{
         cantidadNotas = Number(prompt("Ingrese la cantidad de notas que desea cargar del alumno"))
 
-        if(Number.isInteger(cantidadNotas) && cantidadNotas>0){
+        if(Number.isInteger(cantidadNotas) && cantidadNotas > 0){
             alert("En la siguiente parte comenzaremos la carga")
             controlCantNotas = true
         }else{
@@ -123,12 +136,17 @@ do{
         }
     }while(controlCantNotas == false)
 
-    let notaSinCalculo = cargaDeNotas(cantidadNotas)
+    cargaDeNotas(alumnoActual, cantidadNotas)
 
-    const promedio = calcularPromedio(notaSinCalculo, cantidadNotas)
+    const promedio = calcularPromedio(alumnoActual)
 
     alert("El promedio del alumno: "+nombre+" es: "+promedio.toFixed(2))
 
     carga = consultarContinuacion()
 
+    console.log("Estado de carga:", carga)
 }while(carga == true)
+
+    
+
+console.log("Listado completo de alumnos:", alumnos)
