@@ -7,6 +7,7 @@ const notaMaxima = 10
 
 let alumnos =[]
 
+/* Solicitud De Nombre*/
 function registrarAlumno(){
 
     let nombre = prompt("Ingrese el nombre del alumno")
@@ -26,14 +27,6 @@ function registrarAlumno(){
     alumnos.push(alumno)
 }
 
-/* Solicitud De Nombre*/
-function solicitudDatos(mensajeNombre, mensajeApellido){
-    const nombreAlumno = prompt(mensajeNombre)
-    const apellidoAlumno = prompt(mensajeApellido)
-    const nombreCompleto = nombreAlumno + " " + apellidoAlumno;
-
-    return nombreCompleto
-}
 
 // Realiza La carga De Notas Por Cantidad Entregada
 function cargaDeNotas(cargas){
@@ -105,10 +98,12 @@ function consultarContinuacion(){
 
 /* Programa Principal */
 do{
-    let nombre = solicitudDatos(
-        "Ingresar nombre del Alumno",
-        "Ingresar apellido del Alumno"
-    )
+    registrarAlumno()
+
+    let alumnoActual = alumnos[alumnos.length - 1]
+
+    let nombre = alumnoActual[0] + " " + alumnoActual[1]
+
     console.log("Se ingreso al alumno "+nombre)
 
     /* Informe De Accion*/
