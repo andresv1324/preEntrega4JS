@@ -146,6 +146,7 @@ do{
         "SISTEMA DE GESTION DE ALUMNOS\n\n"+
         "1 - Registrar alumno y cargar notas\n"+
         "2 - Mostrar listado de alumnos\n"+
+        "3 - Buscar alumno\n"+
         "0 - Salir"
     ))
 
