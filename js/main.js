@@ -6,7 +6,17 @@ const materia = "INGLES"
 const notaMinima = 0
 const notaMaxima = 10
 
-let alumnos =[]
+//Profesor Dejo El Comentario No Entendi la Consigna Bien 
+//Y De La Forma Estoy Haciendo El Trabajo Sin Tener Que Cambiar Todo
+//Solo Se Me Ocurrio Cargarlos Manual
+
+let alumnos = [
+    ["Santiago", "Ramirez", 1, false, 3, [8, 7, 9], 8],
+    ["Valentina", "Castro", 2, false, 4, [6, 9, 8, 7], 7.5],
+    ["Matias", "Gonzalez", 3, false, 2, [10, 8], 9],
+    ["Camila", "Rodriguez", 4, false, 5, [7, 6, 9, 8, 10], 8],
+    ["Nicolas", "Fernandez", 5, false, 3, [5, 7, 8], 6.67]
+]
 
 /* Solicitud De Nombre*/
 function registrarAlumno(){
