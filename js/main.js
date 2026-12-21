@@ -86,19 +86,53 @@ const calcularPromedio = (alumno) => {
 
 
 // Muestra El Listado Completo De Alumnos
-
 function mostrarAlumnos(alumnos){
-
     let listado = "LISTADO DE ALUMNOS\n\n"
 
     for(let alumno of alumnos){
-
         listado += "Nombre: " + alumno[0] + " " + alumno[1] + "\n"
         listado += "Promedio: " + alumno[6].toFixed(2) + "\n\n"
+    }
+    alert(listado)
+}
 
+// Busca Un Alumno Por Nombre Y Apellido
+function buscarAlumno(alumnos){
+    let nombreBuscado = prompt("Ingrese el nombre del alumno que desea buscar")
+    let apellidoBuscado = prompt("Ingrese el apellido del alumno que desea buscar")
+
+    if(nombreBuscado == null || apellidoBuscado == null){
+        alert("Se cancelo la busqueda")
+        return
     }
 
-    alert(listado)
+    nombreBuscado = nombreBuscado.trim().toLowerCase()
+    apellidoBuscado = apellidoBuscado.trim().toLowerCase()
+
+    let alumnoEncontrado = false
+
+    for(let alumno of alumnos){
+        let nombre = alumno[0].toLowerCase()
+        let apellido = alumno[1].toLowerCase()
+
+        if(alumnos.includes(alumno)){
+            if(nombre == nombreBuscado && apellido == apellidoBuscado){
+                let indice = alumnos.indexOf(alumno)
+                alert(
+                    "ALUMNO ENCONTRADO\n\n"+
+                    "Nombre: "+alumno[0]+"\n"+
+                    "Apellido: "+alumno[1]+"\n"+
+                    "Promedio: "+alumno[6].toFixed(2)+"\n"+
+                    "Posicion en el array: "+indice
+                )
+                alumnoEncontrado = true
+                break
+            }
+        }
+    }
+    if(alumnoEncontrado == false){
+        alert("No se encontro ningun alumno con ese nombre y apellido")
+    }
 }
 
 
@@ -150,6 +184,9 @@ do{
 
         case 2:
             mostrarAlumnos(alumnos)
+            break
+        case 3:
+            buscarAlumno(alumnos)
             break
         case 0:
             alert("Saliendo del sistema")
