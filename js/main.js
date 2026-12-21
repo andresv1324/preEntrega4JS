@@ -1,6 +1,4 @@
-
 /* Declaracion De variables Iniciales*/
-let carga = true
 
 const materia = "INGLES"
 const notaMinima = 0
@@ -41,7 +39,9 @@ function registrarAlumno(){
 
 
 // Realiza La carga De Notas Por Cantidad Entregada
+
 function cargaDeNotas(alumno, cargas){
+
     let contador = 1
     let nota
     let respuestaNota
@@ -85,78 +85,78 @@ const calcularPromedio = (alumno) => {
 }
 
 
-// Consulta Si Se Desea Continuar Con La Carga
-function consultarContinuacion(){
-    let respuestaUsuario
-    let continuarRespuesta = true
-    let continuarCarga = true
+// Muestra El Listado Completo De Alumnos
 
-    while(continuarRespuesta == true){
-        respuestaUsuario = prompt("Desea continuar con la Carga\nEscribe SI/NO para seguir")
+function mostrarAlumnos(alumnos){
 
-        if(respuestaUsuario == null){
-            alert("Se cancelo la carga")
-            continuarRespuesta = false
-            continuarCarga = false
-        }else{
-            respuestaUsuario = respuestaUsuario.toLowerCase()
+    let listado = "LISTADO DE ALUMNOS\n\n"
 
-            if (respuestaUsuario == "si"){
-                alert("Continuamos con el siguiente alumno")
-                continuarRespuesta = false
-            }else if (respuestaUsuario == "no"){
-                alert("Terminamos con la carga de notas")
-                continuarRespuesta = false
-                continuarCarga = false
-            }else{
-                alert("Opcion Invalida")
-                continuarRespuesta = true
-            }
-        }
+    for(let alumno of alumnos){
+
+        listado += "Nombre: " + alumno[0] + " " + alumno[1] + "\n"
+        listado += "Promedio: " + alumno[6].toFixed(2) + "\n\n"
+
     }
 
-    return continuarCarga
+    alert(listado)
 }
 
 
-/* Programa Principal */
+// Programa Principal
+
+let opcion
+
 do{
-    registrarAlumno()
 
-    let alumnoActual = alumnos[alumnos.length - 1]
+    opcion = Number(prompt(
+        "SISTEMA DE GESTION DE ALUMNOS\n\n"+
+        "1 - Registrar alumno y cargar notas\n"+
+        "2 - Mostrar listado de alumnos\n"+
+        "0 - Salir"
+    ))
 
-    let nombre = alumnoActual[0] + " " + alumnoActual[1]
+    switch(opcion){
+        case 1: {
+            registrarAlumno()
 
-    console.log("Se ingreso al alumno "+nombre)
+            let alumnoActual = alumnos[alumnos.length - 1]
+            let nombre = alumnoActual[0] + " " + alumnoActual[1]
 
-    /* Informe De Accion*/
-    alert("Realizaremos La carga de notas de " + materia + " Para el Alumno\n\n " + nombre)
+            console.log("Se ingreso al alumno "+nombre)
 
-    let controlCantNotas = false
-    let cantidadNotas
+            alert("Realizaremos La carga de notas de "+materia+" Para el Alumno\n\n"+nombre)
 
-    do{
-        cantidadNotas = Number(prompt("Ingrese la cantidad de notas que desea cargar del alumno"))
+            let controlCantNotas = false
+            let cantidadNotas
 
-        if(Number.isInteger(cantidadNotas) && cantidadNotas > 0){
-            alert("En la siguiente parte comenzaremos la carga")
-            controlCantNotas = true
-        }else{
-            alert("INGRESO UN VALOR NO VALIDO")
+            do{
+                cantidadNotas = Number(prompt("Ingrese la cantidad de notas que desea cargar del alumno"))
+                if(Number.isInteger(cantidadNotas) && cantidadNotas > 0){
+                    alert("En la siguiente parte comenzaremos la carga")
+                    controlCantNotas = true
+                }else{
+                    alert("INGRESO UN VALOR NO VALIDO")
+                }
+            }while(controlCantNotas == false)
+
+            cargaDeNotas(alumnoActual, cantidadNotas)
+
+            const promedio = calcularPromedio(alumnoActual)
+
+            alert("El promedio del alumno: "+nombre+" es: "+promedio.toFixed(2))
+            console.log("Estado de carga: alumno registrado")
+            break
         }
-    }while(controlCantNotas == false)
 
-    cargaDeNotas(alumnoActual, cantidadNotas)
-
-    const promedio = calcularPromedio(alumnoActual)
-
-    alert("El promedio del alumno: "+nombre+" es: "+promedio.toFixed(2))
-
-    carga = consultarContinuacion()
-
-    console.log("Estado de carga:", carga)
-}while(carga == true)
-
-    
+        case 2:
+            mostrarAlumnos(alumnos)
+            break
+        case 0:
+            alert("Saliendo del sistema")
+            break
+        default:
+            alert("Opcion Invalida")
+    }
+}while(opcion != 0)
 
 console.log("Listado completo de alumnos:", alumnos)
