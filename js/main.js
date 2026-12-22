@@ -135,6 +135,65 @@ function buscarAlumno(alumnos){
     }
 }
 
+/* Modifica El Apellido De Un Alumno */
+function modificarApellido(alumnos){
+    let nombreBuscado = prompt("Ingrese el nombre del alumno")
+    let apellidoBuscado = prompt("Ingrese el apellido actual del alumno")
+
+    if(nombreBuscado == null || apellidoBuscado == null){
+        alert("Se cancelo la modificacion")
+        return
+    }
+
+    nombreBuscado = nombreBuscado.trim().toLowerCase()
+    apellidoBuscado = apellidoBuscado.trim().toLowerCase()
+
+    let alumnoEncontrado = false
+
+    for(let alumno of alumnos){
+        let nombre = alumno[0].toLowerCase()
+        let apellido = alumno[1].toLowerCase()
+
+        if(nombre == nombreBuscado && apellido == apellidoBuscado){
+            let indice = alumnos.indexOf(alumno)
+            let nuevoApellido = prompt("Ingrese el nuevo apellido del alumno")
+
+            if(nuevoApellido == null){
+                alert("Se cancelo la modificacion")
+                return
+            }
+
+            nuevoApellido = nuevoApellido.trim()
+
+            if(nuevoApellido == ""){
+                alert("El apellido no puede estar vacio")
+                return
+            }
+
+            // Creamos Una Copia Del Array Sobre el alumo Para El Reemplazo
+            let alumnoModificado = [...alumno]
+            alumnoModificado[1] = nuevoApellido
+
+            // Realizamos El Cambio De Array Original
+            alumnos.splice(indice, 1, alumnoModificado)
+
+            alert(
+                "APELLIDO MODIFICADO\n\n"+
+                "Alumno: "+alumnoModificado[0]+"\n"+
+                "Apellido anterior: "+alumno[1]+"\n"+
+                "Apellido nuevo: "+nuevoApellido
+            )
+            alumnoEncontrado = true
+            break
+        }
+    }
+
+    if(alumnoEncontrado == false){
+        alert("No se encontro el alumno")
+    }
+}
+
+//==========================================================================================================//
 
 // Programa Principal
 
@@ -147,6 +206,7 @@ do{
         "1 - Registrar alumno y cargar notas\n"+
         "2 - Mostrar listado de alumnos\n"+
         "3 - Buscar alumno\n"+
+        "4 - Modificar apellido de alumno\n"+
         "0 - Salir"
     ))
 
@@ -182,12 +242,14 @@ do{
             console.log("Estado de carga: alumno registrado")
             break
         }
-
         case 2:
             mostrarAlumnos(alumnos)
             break
         case 3:
             buscarAlumno(alumnos)
+            break
+        case 4:
+            modificarApellido(alumnos)
             break
         case 0:
             alert("Saliendo del sistema")
