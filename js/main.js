@@ -98,16 +98,15 @@ function mostrarAlumnos(alumnos){
 
 // Busca Un Alumno Por Nombre Y Apellido
 function buscarAlumno(alumnos){
-    let nombreBuscado = prompt("Ingrese el nombre del alumno que desea buscar")
-    let apellidoBuscado = prompt("Ingrese el apellido del alumno que desea buscar")
-
-    if(nombreBuscado == null || apellidoBuscado == null){
-        alert("Se cancelo la busqueda")
+let datosAlumno = solicitarDatosAlumno(
+        "Ingrese el nombre del alumno que desea buscar",
+        "Ingrese el apellido del alumno que desea buscar"
+    )
+    if(datosAlumno == null){
         return
     }
-
-    nombreBuscado = nombreBuscado.trim().toLowerCase()
-    apellidoBuscado = apellidoBuscado.trim().toLowerCase()
+    let nombreBuscado = datosAlumno[0]
+    let apellidoBuscado = datosAlumno[1]
 
     let alumnoEncontrado = false
 
@@ -137,16 +136,16 @@ function buscarAlumno(alumnos){
 
 /* Modifica El Apellido De Un Alumno */
 function modificarApellido(alumnos){
-    let nombreBuscado = prompt("Ingrese el nombre del alumno")
-    let apellidoBuscado = prompt("Ingrese el apellido actual del alumno")
-
-    if(nombreBuscado == null || apellidoBuscado == null){
-        alert("Se cancelo la modificacion")
+    let datosAlumno = solicitarDatosAlumno(
+        "Ingrese el nombre del alumno",
+        "Ingrese el apellido actual del alumno"
+    )
+    if(datosAlumno == null){
         return
     }
 
-    nombreBuscado = nombreBuscado.trim().toLowerCase()
-    apellidoBuscado = apellidoBuscado.trim().toLowerCase()
+    let nombreBuscado = datosAlumno[0]
+    let apellidoBuscado = datosAlumno[1]
 
     let alumnoEncontrado = false
 
@@ -191,6 +190,20 @@ function modificarApellido(alumnos){
     if(alumnoEncontrado == false){
         alert("No se encontro el alumno")
     }
+}
+
+/* Solicita Nombre Y Apellido Del Alumno */
+function solicitarDatosAlumno(mensajeNombre, mensajeApellido){
+    let nombre = prompt(mensajeNombre)
+    let apellido = prompt(mensajeApellido)
+
+    if(nombre == null || apellido == null){
+        alert("Se cancelo la operacion")
+        return null
+    }
+    nombre = nombre.trim().toLowerCase()
+    apellido = apellido.trim().toLowerCase()
+    return [nombre, apellido]
 }
 
 //==========================================================================================================//
